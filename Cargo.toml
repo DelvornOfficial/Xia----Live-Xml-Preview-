@@ -1,0 +1,10 @@
+[package]
+name = "xia"
+version = "0.1.0"
+edition = "2021"
+description = "Xia — Ultra-lightweight Android XML live previewer, compiler, and app protector"
+
+[dependencies]
+eframe = "0.31.1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+rfd = "0.15"

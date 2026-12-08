@@ -1,28 +1,29 @@
-# Xia — Live XML Preview
+# Xia — Ultra-Lightweight Android XML Studio & Interactive Runtime
 
-**Design, preview, and experience Android UI layouts without an emulator.**
+**Xia** is a Rust-based lightweight Android XML editor, resource sync engine, and built-in interactive 9:16 preview runtime for PCs.
 
-Xia is a lightweight Android XML previewing platform that allows developers and Android students to visualize their XML layouts in a live Android phone-like interface — directly without setting up or running an Android emulator.
+## Project Structure
+```text
+Xia/
+├── Cargo.toml            # Dependencies (eframe, image, rfd)
+├── TIMELINE.md           # 4-year B.Tech milestone checklist
+└── src/
+    ├── main.rs           # Application shell, titlebar, menus, and layout
+    ├── ui/
+    │   ├── editor.rs     # XML syntax highlighter, line gutter, and minimap
+    │   └── explorer.rs   # Collapsible project directory scanner
+    ├── android/
+    │   ├── xml_parser.rs # Zero-dependency Android XML parser + unit tests
+    │   └── resources.rs  # colors.xml, strings.xml, drawables, PNGs, menus sync
+    └── engine/
+        ├── runtime.rs    # Interactive widget state & Kotlin/Java click flows
+        └── preview.rs    # 9:16 Android phone layout, vector & widget renderer
+```
 
-Traditionally, developers need Android Studio and an emulator or physical device to see how their XML layouts look. Xia aims to simplify this workflow by providing an interactive, real-time preview environment where users can write or edit XML and instantly see how their UI would appear on an Android screen.
-
-### ✨ Key Features
-- **Live XML Preview** — Instantly visualize Android XML layouts.
-- **No Emulator Required** — Preview UI without launching an Android emulator.
-- **Phone-like Interface** — Experience layouts inside a virtual Android device screen.
-- **Real-time Updates** — See UI changes as you modify XML.
-- **Student Friendly** — Helps Android beginners learn and experiment with UI layouts.
-- **Developer Focused** — Faster UI prototyping and layout experimentation.
-- **Lightweight Workflow** — No need to run a complete Android project just to inspect the UI.
-
-### 🎯 Our Goal
-
-Xia aims to make Android UI development more accessible by removing the complexity of emulator-based previewing for basic layout visualization.
-
-Whether you're an Android beginner, student, or experienced developer, Xia provides a simpler way to bring your XML designs to life.
-
-**Write XML. See UI. Instantly.**
-
----
-
-**Xia — Your Android UI, Live.**
+## Build & Run
+```powershell
+cd "d:\SERVER\Telegram Db\Xia"
+cargo test
+cargo build --release
+& ".\target\release\xia.exe"
+```
